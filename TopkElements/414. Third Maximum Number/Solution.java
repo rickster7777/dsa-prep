@@ -28,14 +28,13 @@ class Solution {
     }
 
     public int thirdMaxFixed(int[] nums) {
-        Set<Integer> set = new HashSet<>();
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
         for (int num : nums) {
-            if (set.add(num)) { // add returns false if duplicate
+            if (!minHeap.contains(num)) {
                 minHeap.offer(num);
                 if (minHeap.size() > 3) {
-                    set.remove(minHeap.poll()); // remove smallest
+                    minHeap.poll();
                 }
             }
         }

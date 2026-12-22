@@ -23,13 +23,13 @@ class Solution {
 
             // Check which half is sorted
             if (nums[low] <= nums[mid]) {  // Left half is sorted
-                if (nums[low] <= target && target < nums[mid]) {
+                if (nums[low] <= target && target < nums[mid]) { // target is between low and mid
                     high = mid - 1;  // Search left
                 } else {
                     low = mid + 1;  // Search right
                 }
             } else {  // Right half is sorted
-                if (nums[mid] < target && target <= nums[high]) {
+                if (nums[mid] < target && target <= nums[high]) { // target is between mid and high
                     low = mid + 1;  // Search right
                 } else {
                     high = mid - 1;  // Search left

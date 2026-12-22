@@ -5,6 +5,18 @@ public class TopKLargest2 {
         PriorityQueue<Integer> minHeap = new PriorityQueue<>();
 
         for (int num : nums) {
+
+            // Without set to remove duplicates, we can just add all elements to the min-heap
+            // and maintain its size to k. The smallest element in the heap will be the kth 
+            // largest element in the array.
+
+            // if (!minHeap.contains(num)) { // Check for duplicates
+            //     minHeap.offer(num);
+            //     if (minHeap.size() > k) {
+            //         minHeap.poll(); // remove the smallest in top K
+            //     }
+            // }
+
             minHeap.offer(num);
             if (minHeap.size() > k) {
                 minHeap.poll(); // remove the smallest in top K
@@ -15,11 +27,19 @@ public class TopKLargest2 {
     }
 
     public static void main(String[] args) {
-        int[] nums = { 3,2,1,5,6,4 };
-        int k = 2;
+        // int[] nums = { 3,2,1,5,6,4 };
+        // int k = 2; // output: 5, the 2nd largest element
 
-        int result = TopKLargest2.findTopK(nums, k);
-        System.out.println(result);
+        // int result = TopKLargest2.findTopK(nums, k);
+        // System.out.println(result);
+
+        int[] nums2 = { 3,2,3,1,2,4,5,5,5,6 };
+        int k2 = 4; // output : 5
+        // if the expected value is 4 then we can use a set to remove duplicates and then find the kth largest element
+        int result2 = TopKLargest2.findTopK(nums2, k2);
+        System.out.println(result2);
+
+        // Duplicate handling
     }
 }
 

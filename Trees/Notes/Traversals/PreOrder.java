@@ -133,10 +133,10 @@ public class PreOrder {
             return 0;
         }
 
-        int leftnodes = countOfNodes(root.left);
+        int leftNodes = countOfNodes(root.left);
         int rightNodes = countOfNodes(root.right);
 
-        return leftnodes + rightNodes + 1;
+        return leftNodes + rightNodes + 1;
     }
 
     // sum of nodes
@@ -164,6 +164,26 @@ public class PreOrder {
         return Math.max(leftHeight, rightHeight) + 1;
     }
 
+    /*
+    Diameter of a tree = the number of nodes (or edges) on the longest path between any two nodes in the tree.
+    It's a classic problem in data structures/algorithms.
+
+    Key idea
+    The longest path either:
+
+    1. Passes through the root, or
+    2. Lies entirely within one subtree.
+    For each node, the longest path through it is: height(left) + height(right) + 1 (counting nodes).
+
+    So we compute heights recursively while tracking the maximum diameter seen.
+
+    Time: O(n) — each node visited once.
+    Space: O(h) — recursion stack, where h is tree height (O(log n) balanced, O(n) skewed).
+
+    Note on convention
+    Nodes counted: answer above returns e.g. 4 for a path of 4 nodes.
+    Edges counted: LeetCode 543 expects edges, so return lh + rh instead (i.e., best - 1).
+    */
     public int diameter(TreeNode root) {
         if (root == null) {
             return 0;
@@ -225,7 +245,7 @@ public class PreOrder {
         System.out.println(tree.HeightOfTree(root));
 
         //diameter of a tree
-        
+
         System.out.println("\nDiameter of a tree: ");
         System.out.println(tree.diameter(root));
 

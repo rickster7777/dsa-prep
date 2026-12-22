@@ -54,19 +54,20 @@ class Solution {
 
         if (intervals.length <= 1) return 0;
 
-        // Sort by ending time
+        // STEP 1: Sort by ending time
         Arrays.sort(intervals, (a, b) -> Integer.compare(a[1], b[1]));
 
         int count = 0;
         int prevEnd = intervals[0][1]; //Storing the 2nd element of the first interval as the previous end time
 
         for (int i = 1; i < intervals.length; i++) {
-
+            // STEP 2: If the current interval's start time is less than the previous end time, 
+            // it means there is an overlap
             if (intervals[i][0] < prevEnd) {
-                // Overlapping → remove this interval
+                // STEP 2a: Overlapping → remove this interval
                 count++;
             } else {
-                // Non-overlapping → keep it
+                // STEP 3: Non-overlapping → keep it
                 prevEnd = intervals[i][1];
             }
         }
@@ -76,15 +77,16 @@ class Solution {
 
     public static void main(String[] args) {
         Solution sol = new Solution();
-        int[][] intervals = {{1,2}, {2,3}, {3,4}, {1,3}};
-        System.out.println(sol.eraseOverlapIntervals(intervals)); // Output: 1
-        System.out.println(sol.eraseOverlapIntervals(new int[][]{{1,2}, {1,2}, {1,2}})); // Output: 2
+        // int[][] intervals = {{1,2}, {2,3}, {3,4}, {1,3}};
+        // System.out.println(sol.eraseOverlapIntervals1(intervals)); // Output: 1
+        // // explanation: Remove [1,3] and the rest of the intervals are non-overlapping.
 
-        System.out.println(sol.eraseOverlapIntervals1(intervals)); // Output: 1
-        System.out.println(sol.eraseOverlapIntervals1(new int[][]{{1,2}, {1,2}, {1,2}})); // Output: 2
-        System.out.println(sol.eraseOverlapIntervals1(new int[][]{{1,2}, {2,3}})); // Output: 0
-        System.out.println(sol.eraseOverlapIntervals1(new int[][]{{1,2}, {1,3}, {2,4}})); // Output: 1
-        System.out.println(sol.eraseOverlapIntervals1(new int[][]{{1,100},{11,22},{1,11},{2,12}})); // Output: 1
+        // System.out.println(sol.eraseOverlapIntervals1(new int[][]{{1,2}, {1,2}, {1,2}})); // Output: 2
+
+
+        // System.out.println(sol.eraseOverlapIntervals1(new int[][]{{1,2}, {2,3}})); // Output: 0
+        // System.out.println(sol.eraseOverlapIntervals1(new int[][]{{1,2}, {1,3}, {2,4}})); // Output: 1
+        System.out.println(sol.eraseOverlapIntervals1(new int[][]{{1,100},{11,22},{1,11},{2,12}})); // Output: 2
     }
 }
 

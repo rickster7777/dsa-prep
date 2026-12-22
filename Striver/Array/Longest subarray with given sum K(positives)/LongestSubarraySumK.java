@@ -19,12 +19,12 @@ public class LongestSubarraySumK {
         for (int i = 0; i < nums.length; i++) {
             prefixSum += nums[i];
 
-            // If (prefixSum - k) exists, we found a subarray
+            // STEP 1: If (prefixSum - k) exists, we found a subarray
             if (map.containsKey(prefixSum - k)) {
                 maxLen = Math.max(maxLen, i - map.get(prefixSum - k));
             }
 
-            // Store only first occurrence
+            // STEP 2: Store only first occurrence
             map.putIfAbsent(prefixSum, i);
         }
 

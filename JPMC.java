@@ -19,6 +19,7 @@ public class JPMC {
     public static int longestSubarray(int[] nums, int k) {
         Map<Integer, Integer> map = new HashMap<>();
 
+        // STEP 1: initializing variables and map.
         int sum = 0;
         int maxLen = 0;
 
@@ -28,11 +29,14 @@ public class JPMC {
 
             sum += nums[i];
 
+            // STEP 2: check if (sum - k) exists in the map. If it does, we found a subarray that sums to k.
             if (map.containsKey(sum - k)) {
                 int len = i - map.get(sum - k);
                 maxLen = Math.max(maxLen, len);
             }
 
+            // STEP 3: Store the current sum in the map if it doesn't already exist.
+            // We only want to store the first occurrence of each sum to maximize the length of the subarray.
             if (!map.containsKey(sum)) {
                 map.put(sum, i);
             }
@@ -60,6 +64,8 @@ public class JPMC {
     public int subarraySum(int[] nums, int k) {
 
         Map<Integer, Integer> map = new HashMap<>();
+
+        // STEP 1: Instead of maxLen we use a count variable to track the number of subarrays that sum to k.
         map.put(0, 1);
 
         int sum = 0;
@@ -69,10 +75,14 @@ public class JPMC {
 
             sum += num;
 
+            // STEP 2: check if (sum - k) exists in the map. If it does, 
+            // we get number of subarrays that sum to k.
             if (map.containsKey(sum - k)) {
                 count += map.get(sum - k);
             }
 
+            // STEP 3: Store the current sum in the map. 
+            // No need to check if it exists or not, because we want to count all occurrences of the same sum.
             map.put(sum, map.getOrDefault(sum, 0) + 1);
         }
 
@@ -105,6 +115,57 @@ public class JPMC {
     }
 
 }
+
+
+/*
+In longestSubarray is initialized with
+map.put(0, -1);
+
+and subarraySum is with
+map.put(0, 1);
+does this makes difference ?
+
+Yes, it makes a significant difference.
+
+    - `map.put(0, -1)` initializes **prefix-sum → earliest index**.
+    - The `-1` represents the position **before the array starts**.
+    - Used when calculating the **length** of a subarray:
+    ```java
+    length = i - map.get(prefixSum - k);
+    ```
+    - Example: `[3, 1, 2]`, `k = 3`
+    - At `i = 0`, prefix sum is `3`
+    - Difference `3 - 3 = 0`
+    - Using `-1` gives length `0 - (-1) = 1`
+
+    - `map.put(0, 1)` initializes **prefix-sum → frequency**.
+    - The `1` represents one prefix sum of zero: the empty prefix.
+    - Used when **counting** subarrays:
+    ```java
+    count += map.get(prefixSum - k);
+    ```
+
+    - Example: `[1, 1]`, `k = 2`
+    - When the prefix sum reaches `2`, `prefixSum - k = 0`
+    - That occurrence of `0` means `[1,1]` itself is a valid subarray.
+    - The count must therefore start from `1`.
+
+The only reason they share `map.put(0, ...)` is that both problems handle subarrays beginning at index `0`. The stored values mean different things:
+
+```text
+Subarray length:  Map<prefixSum, earliestIndex>
+Subarray count:   Map<prefixSum, occurrenceCount>
+```
+
+In first case what if the array is [0,0,0,0,] and k = 0
+
+i=0: prefixSum=0  → length=0-(-1)=1
+i=1: prefixSum=0  → length=1-(-1)=2
+i=2: prefixSum=0  → length=2-(-1)=3
+i=3: prefixSum=0  → length=3-(-1)=4
+
+The result is 4, which is correct. The key point is that for length problems, you must store the sum only if it is first seen.
+ */
 
 
 /*

@@ -1,0 +1,136 @@
+TerminalOps.java
+this crossed my mind
+
+forEach can be used with lambda as well as with method refrence
+
+.forEach(x -> System.out.println(x));
+
+.map(x -> x % 2 == 0)
+.forEach(System.out::println);
+
+
+reduce
+integers.stream().reduce(Integer::sum).get();
+- Integer::sum is a method reference.
+- Internally, it performs (a, b) -> a + b.
+- Returns Optional<Integer>.
+- .get() extracts the result.
+
+integers.stream().reduce(0, Integer::sum);
+- 0 is the identity value.
+- Integer::sum performs addition.
+- Returns Integer directly, not Optional.
+- If the list is empty, it returns 0.
+
+summaryStatistics.java
+
+IntSummaryStatistics stats = list.stream()
+            .mapToInt(Integer::intValue)
+            .summaryStatistics();
+
+mapToInt(Integer::intValue)
+
+max, min(Integer::compareTo);
+
+
+Student.java
+1.   // Group by name and sum marks and then find the student with highest marks
+
+Approach 1
+Map.Entry<String, Integer> maxEntry = map.entrySet().stream()
+    .max(Map.Entry.comparingByValue())
+    .orElse(null);
+
+Approach 2
+
+Map.Entry<String, Integer> maxEntry = map.entrySet().stream()
+    .max(Comparator.comparingInt(Map.Entry::getValue))
+    .orElse(null);
+
+Approach 3
+approach (INCORRECT)
+.max(Comparator.comparingInt(Student::getMarks))
+
+
+Interview concept to remember
+Expression					What it compares
+Map.Entry.comparingByValue()			Map values
+Map.Entry.comparingByKey()			Map keys
+Comparator.comparingInt(Student::getMarks)	Student marks
+Comparator.comparingInt(Map.Entry::getValue)	Map entry values
+
+
+
+StringSorting.java
+Line 51 sorting by last charcter
+
+Line 41 .sort(String.CASE_INSENSITIVE_ORDER);
+
+
+employee.java
+collectingAndThen with and without lambda
+
+
+employeeRevision.java
+line 340
+Arrays.stream(str.split(" ")).
+map(x -> new StringBuilder(x).reverse().toString())
+.collect(Collectors.joinning(" "));
+
+
+Streams.java
+
+Line 32:  .map(Map.Entry::getKey)
+
+
+Approach 1: If nums is an int[]
+Arrays.stream(nums)
+      .min()
+      .getAsInt();
+
+
+Approach 2: If nums is an Integer[]
+Arrays.stream(nums)
+      .mapToInt(Integer::intValue)
+      .min()
+      .getAsInt();
+
+Not exactly. .getAsInt() is used to extract the primitive int value from an OptionalInt, not to convert an IntStream directly into an int.
+
+Remember this distinction
+Source		Sum operation
+int[]		Arrays.stream(nums).sum()
+Integer[]	Arrays.stream(nums).mapToInt(Integer::intValue).sum()
+List<Integer>	list.stream().mapToInt(Integer::intValue).sum()
+
+
+Interview tip: 	mapToInt() is needed to convert an object stream (Stream<Integer>) into a primitive stream (IntStream).
+
+
+
+Important methods to remember
+Method		Return type
+min()		OptionalInt
+max()		OptionalInt
+sum()		int
+average()	OptionalDouble
+count()		long
+getAsInt()	int
+
+
+
+Stream1.java
+When should you use mapToObj() after chars() ?
+
+Requirement		Use mapToObj()?
+chars().count()		No
+chars().sum()		No
+chars().filter()	No
+chars().min()		No
+chars().map()		No
+chars().groupingBy()	Yes
+chars().
+collect(Collectors.toList())	Yes
+chars().distinct()	No
+
+map sorting line 206 to 250

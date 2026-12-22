@@ -82,4 +82,15 @@ class Solution {
         }
         return res;
     }
+
+    public static void main(String[] args) {
+        Solution sol = new Solution();
+        int[] nums1 = {3, 1, -2, -5, 2, -4};
+        int[] result1 = sol.rearrangeArray(nums1);
+        System.out.println(java.util.Arrays.toString(result1)); // Output: [3, -2, 1, -5, 2, -4]
+
+        int[] nums2 = {-1, 1};
+        int[] result2 = sol.rearrangeArray(nums2);
+        System.out.println(java.util.Arrays.toString(result2)); // Output: [1, -1]
+    }
 }

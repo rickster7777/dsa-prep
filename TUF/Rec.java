@@ -3,7 +3,7 @@ import java.util.Arrays;
 
 public class Rec {
 
-    // Prints numbers from 1 to n in increasing order
+    // 1. Prints numbers from 1 to n in increasing order
     public static void printIncreasing(int n) {
         if (n == 0) {
             return;
@@ -13,7 +13,7 @@ public class Rec {
         System.out.println(n);
     }
 
-    // Prints numbers from n to 1 in decreasing order
+    // 2. Prints numbers from n to 1 in decreasing order
     public static void printDecreasing(int n) {
         if (n == 0) {
             return;
@@ -23,7 +23,7 @@ public class Rec {
         printDecreasing(n - 1);
     }
 
-    // prints name n times
+    // 3. Prints name n times
     public static void printName(int n) {
         if (n == 1) {
             System.out.println("rishav");
@@ -34,7 +34,7 @@ public class Rec {
         printName(n - 1);
     }
 
-    // Better version of above
+    // 3.1 Better version of above
     public static void printNameBetter(int n) {
         if (n == 0)
             return; // cleaner base case
@@ -43,7 +43,7 @@ public class Rec {
         printNameBetter(n - 1);
     }
 
-    // Print sum upto n
+    // 4. Print sum upto n
     public static void printSum(int n, int sum) {
         if (n == 1) {
             sum += n;
@@ -55,7 +55,7 @@ public class Rec {
         printSum(n - 1, sum);
     }
 
-    // Better version of above
+    // 4.1 Better version of above
     public static int calculateSum(int n, int sum) {
         if (n == 0)
             return sum;
@@ -71,7 +71,7 @@ public class Rec {
         return printFact(n - 1, fact);
     }
 
-    // reverse an array
+    // 6. Reverse an array
     public static int[] reverseArray(int[] arr, int n, int[] rev) {
 
         if (n == 0) {
@@ -83,7 +83,7 @@ public class Rec {
         return reverseArray(arr, n - 1, rev);
     }
 
-    // Alternative: Reverse in place (without extra array)
+    // 7. Alternative: Reverse in place (without extra array)
     public static void reverseInPlace(int[] arr, int start, int end) {
         if (start >= end)
             return;
@@ -97,7 +97,7 @@ public class Rec {
     }
 
 
-    // Alternative: Reverse in place (without extra array)
+    // 8. Alternative: Reverse in place (without extra array)
     public static boolean  checkPalindrome(String s, int start, int end) {
         if (start >= end)
             return  true;

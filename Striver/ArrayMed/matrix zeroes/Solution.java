@@ -59,7 +59,7 @@ public class Solution {
             }
         }
 
-        // Step 5️⃣ Zero first column if needed
+        // Step 6️⃣ Zero first column if needed
         if (firstColZero) {
             for (int i = 0; i < m; i++) {
                 matrix[i][0] = 0;

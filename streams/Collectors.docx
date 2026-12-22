@@ -91,3 +91,13 @@ stats.getSum();
 stats.getMin();
 stats.getAverage();
 stats.getMax();
+
+Reverse
+WITH COLLECTIOINS
+list.sort(Collections.reverseOrder())
+
+WITH STREAMS
+1. list.stream().sorted(Comparator.reverseOrder()).collect(Collectors.toList());
+2. employees.stream().
+        sorted(Comparator.comparingDouble(Employee::getSalary).reversed())
+

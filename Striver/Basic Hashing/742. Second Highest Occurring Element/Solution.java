@@ -1,3 +1,7 @@
+
+import java.util.HashMap;
+import java.util.Map;
+
 /*
 problem
 Was not able to figure out to get the second elemnt
@@ -26,7 +30,8 @@ Both 6 and 7 appear second most times, but 6 is smaller.
 */
 class Solution {
     public int secondMostFrequentElement(int[] nums) {
-      Map<Integer, Integer> map = new HashMap<>();
+      Map<Integer, Integer> map;
+        map = new HashMap<>();
 
         // Step 1: Count frequency
         for (int num : nums) {
@@ -70,3 +75,30 @@ class Solution {
     }
 }
 
+/*
+
+int seclargestKey = Integer.MIN_VALUE;
+
+
+int largestValue = 0;
+int seclargestValue = 0;
+
+
+if (m.getValue() > largestValue ){
+
+seclargestValue = largestValue; 
+largestValue = m.getValue();
+
+seclargestKey  = largestKey ;
+largestKey = m.getkey();
+
+}
+
+else if (m.getValue() > seclargestValue  && m.getValue() < largestValue) {
+seclargestValue  = m.getValue();
+seclargestKey  = m.getKey();
+}
+
+}
+return seclargestKey;  
+*/

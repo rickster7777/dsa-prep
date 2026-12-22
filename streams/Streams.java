@@ -111,21 +111,6 @@ public static void main(String[] args) {
         // first non - repeating chars
         String str = "abbccde";
 
-        Character ch = str.chars()
-                .mapToObj(c -> (char) c)
-                .collect(Collectors.groupingBy(
-                        c -> c,
-                        LinkedHashMap::new,
-                        Collectors.counting())
-                )
-                .entrySet().stream()
-                .filter(e -> e.getValue() == 1)
-                .map(Map.Entry::getKey)
-                .findFirst()
-                .orElse(null);
-
-        System.out.println("Non- repeating -> " + str);
-
         // unique elements, sorted, only even numbers
         int[] nums = { 1, 2, 3, 4, 5, 6, 2, 3, 4 };
 
@@ -191,26 +176,6 @@ public static void main(String[] args) {
     // Alternative:
     // .collect(Collectors.groupingBy(Function.identity(), Collectors.counting()));
 
-    // first non-repeating element
-    List<String> list4 = Arrays.asList("java", "python", "java", "go", "python");
-    String s = list4.stream().collect(
-        Collectors.groupingBy(
-            c -> c,
-            LinkedHashMap::new,
-            Collectors.counting()))
-            .entrySet().stream()
-            .filter(e -> e.getValue() == 1)
-            .map(Map.Entry::getKey)
-            .findFirst()
-            .orElse(null);
-
-    // Top 3 unique largest numbers in descending order
-    List<Integer> list5 = Arrays.asList(5, 3, 9, 1, 5, 3, 7);
-    List<Integer> lis = list5.stream()
-            .distinct()
-            .sorted(Comparator.reverseOrder())
-            .limit(3)
-            .collect(Collectors.toList());
 
     // Count vowels in a string.
     String countVowels = "abebidofu";

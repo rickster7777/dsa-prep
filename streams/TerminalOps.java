@@ -18,10 +18,10 @@ public class TerminalOps {
 
         /*
          * | Feature | `collect(Collectors.toList())` | `toList()` |
-         * | ------------ | ------------------------------ | -------------- |
-         * | Mutability | ✅ Mutable | ❌ Unmodifiable |
-         * | Java Version | Java 8+ | Java 16+ |
-         * | Performance | Slightly more overhead | More optimized |
+         * | ------------ | ------------------------- | -------------- |
+         * | Mutability   | ✅ Mutable                | ❌ Unmodifiable |
+         * | Java Version | Java 8+                    | Java 16+ |
+         * | Performance  | Slightly more overhead     | More optimized |
          */
 
         // 2. forEach
@@ -56,8 +56,9 @@ public class TerminalOps {
         // 6. findFirst, findAny
         System.out.println(list.stream().findFirst().get());
         System.out.println(list.stream().findAny().get());
-
-        // 7. toArray()
+        // findFirst: returns optional
+        // findFirst().get(): returns optional
+            // 7. toArray()
 
         Object[] array = Stream.of(1, 2, 3).toArray();
 

@@ -27,6 +27,7 @@ public class LongestSubstring5 {
 
     public static void main(String[] args) {
         String testString = "abcabcbb";
+        // output: 3, Explanation: The answer is "abc", with the length of 3.
         int result = lengthOfLongestSubstring(testString);
         System.out.println("Length of longest substring without repeating characters: " + result);
     }

@@ -1,3 +1,7 @@
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+
 /*
 
 1. Took 25 mins to solve it
@@ -68,5 +72,12 @@ class Solution {
         }
 
         return maxKey;
+    }
+
+    public static void main(String[] args) {
+        Solution sol = new Solution();
+        int[] nums = {4, 4, 5, 5, 6};
+        System.out.println(sol.mostFrequentElement(nums)); // Output: 4
+        System.out.println(sol.mostFrequentElementcleaner(nums)); // Output: 4
     }
 }

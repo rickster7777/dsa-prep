@@ -158,4 +158,17 @@ class Solution {
         }
         return true;
     }
+
+
+    public static void main(String[] args) {
+        Solution sol = new Solution();
+        int[] bills1 = {5, 5, 5, 10, 20};
+        System.out.println(sol.lemonadeChangeOp(bills1)); // Output: true
+
+        int[] bills2 = {5, 5, 10};
+        System.out.println(sol.lemonadeChangeOp(bills2)); // Output: true
+
+        int[] bills3 = {10, 10};
+        System.out.println(sol.lemonadeChangeOp(bills3)); // Output: false
+    }
 }

@@ -89,7 +89,7 @@ public class EmployeeRevision {
                 Optional<Employee> highestPaid = employees.stream()
                                 .max(Comparator.comparing(Employee::getSalary));
                 System.out.println("Highest paid: " + highestPaid.orElse(null));
-                
+
                 //using maxBy
                 Optional<Employee> highestPaid1 = employees.stream()
                                 .collect(Collectors.maxBy(Comparator.comparing(Employee::getSalary)));
@@ -226,8 +226,7 @@ public class EmployeeRevision {
                  * 
                  * if some descending fields are required
                  * List<Employee> sortedEmployees = employees.stream()
-                 * .sorted(
-                 * Comparator.comparing(Employee::getDepartment)
+                 * .sorted(Comparator.comparing(Employee::getDepartment)
                  * .thenComparing(Employee::getSalary, Comparator.reverseOrder())
                  * .thenComparing(Employee::getName)
                  * .reversed()
@@ -289,6 +288,22 @@ public class EmployeeRevision {
                 Optional<Employee> resultRed = employees.stream()
                                 .reduce((e1, e2) -> e1.getName().length() > e2.getName().length() ? e1 : e2);
 
+                // find the longest string in the list using Java Stream's reduce() method.
+                List<String> namesList = Arrays.asList("rishav", "Ron", "Ricky", "Ben");
+
+                Optional<String> longestName = namesList.stream()
+                .reduce((e1, e2) -> e1.length() > e2.length() ? e1 : e2);
+
+                System.out.println(longestName.get());
+                // rishav
+
+                //Alternative (more readable)
+
+                String longestName1String = namesList.stream()
+                    .max(Comparator.comparingInt(String::length))
+                    .orElse(null);
+
+
                 // Section 3 — String Problems
                 // 21. Find duplicate characters
                 // Example:
@@ -296,9 +311,9 @@ public class EmployeeRevision {
                 Set<Character> set = new HashSet<>();
 
                 str.chars()
-                                .mapToObj(c -> (char) c)
-                                .filter(c -> !set.add(c))
-                                .forEach(System.out::println);
+                        .mapToObj(c -> (char) c)
+                        .filter(c -> !set.add(c))
+                        .forEach(System.out::println);
 
                 // 22. Find non-repeating character
                 Optional<Character> nonRepeating = str.chars()
@@ -316,10 +331,10 @@ public class EmployeeRevision {
 
                 // 23. Count frequency of characters
                 str.chars()
-                                .mapToObj(c -> (char) c)
-                                .collect(Collectors.groupingBy(
-                                                c -> c,
-                                                Collectors.counting()));
+                        .mapToObj(c -> (char) c)
+                        .collect(Collectors.groupingBy(
+                                        c -> c,
+                                        Collectors.counting()));
 
                 // 24. Reverse each word
                 String reverseWord = Arrays.stream(str.split(" "))
@@ -455,26 +470,25 @@ public class EmployeeRevision {
 
                 // 44. Difference between orElse and orElseGet
                 System.out.println("\n--- orElse vs orElseGet Example ---");
-                
+
                 // IMPORTANT: orElse ALWAYS evaluates the default value
                 System.out.println("Using orElse:");
                 Employee emp1 = employees.stream()
                                 .filter(e -> e.getId() == 1)
                                 .findFirst()
                                 .orElse(createDefaultEmployee()); // getValue() ALWAYS executes even if Optional has value
-                
-                // orElseGet uses lazy evaluation - only executes if Optional is empty
+ // orElseGet uses lazy evaluation - only executes if Optional is empty
                 System.out.println("Using orElseGet:");
                 Employee emp2 = employees.stream()
                                 .filter(e -> e.getId() == 1)
                                 .findFirst()
                                 .orElseGet(() -> createDefaultEmployee()); // Only executes if Optional is empty
-                
+
                 // Performance difference example:
                 Optional<String> opt = Optional.of("John");
-                String result1 = opt.orElse(expensiveOperation()); // expensiveOperation() is called ALWAYS
+                String result11 = opt.orElse(expensiveOperation()); // expensiveOperation() is called ALWAYS
                 String result2 = opt.orElseGet(() -> expensiveOperation()); // expensiveOperation() NOT called
-                
+
                 System.out.println("result2: " + result2); // "John"
                 // 45. Optional map()
                 // optional.map(String::toUpperCase);
@@ -496,6 +510,7 @@ public class EmployeeRevision {
                 // Stateless
                 // map
                 // filter
+
                 // Stateful
                 // sorted
                 // distinct

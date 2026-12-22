@@ -97,6 +97,25 @@ public class Solution {
         int[][] intervals4 = { { 1, 5 }, { 2, 6 }, { 5, 10 } };
         System.out.println(meetingRoomsII(intervals4)); // Returns 3, which is incorrect. correct Output: 2
         /*
+
+
+        Arrays.sort(intervals, (a, b) -> Integer.compare(a[0], b[0]));
+
+        int[][] currentInterval = intervals[0];
+
+        int count = 0;
+
+        for(int i = 1; i < intervals.length; i++){
+
+        if(intervals[i][0] < currentInterval[1]){
+        count++;
+        }
+
+        currentInterval = intervals[i];
+
+        }
+        return count;
+        Above approach will not work in this case because.
          * Why?
          * 
          * At time 5, the meeting [1,5] has already ended, so its room can be reused.

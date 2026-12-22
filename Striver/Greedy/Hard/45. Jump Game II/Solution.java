@@ -12,16 +12,18 @@ Jump 1 step from index 0 to 1, then 3 steps to the last
 
 public class Solution {
     public int jump(int[] nums) {
-        int jumps = 0;
-        int currentEnd = 0;
-        int farthest = 0;
+        int jumps = 0; // Counts how many jumps we've made.
+        int currentEnd = 0; // boundary of the current jump.
+        int reach = 0; // boundary of the next jump.
 
         for (int i = 0; i < nums.length - 1; i++) {
-            farthest = Math.max(farthest, i + nums[i]);
+            // STEP 1: Update the boundary of the next jump. This is the farthest we can reach from the current position.
+            reach = Math.max(reach, i + nums[i]);
 
+            // STEP 2: If we have reached the end of the current jump range, we need to make another jump
             if (i == currentEnd) {
                 jumps++;
-                currentEnd = farthest;
+                currentEnd = reach;
             }
         }
 

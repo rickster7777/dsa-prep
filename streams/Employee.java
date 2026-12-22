@@ -1,4 +1,5 @@
 import java.util.Arrays;
+import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
@@ -56,7 +57,57 @@ public class Employee {
                         Collectors.maxBy(Comparator.comparingDouble(Employee::getSalary))));
         System.out.println("highest salary per department "+  result);
 
+        // 2.1 2nd highest paid employee in each department
+        // Simple Version
+        Map<String, Optional<Employee>> sechighestPaid =
+            employees.stream()
+                .collect(Collectors.groupingBy(
+                    Employee::getDepartment,
+                    Collectors.collectingAndThen(
+                        Collectors.toList(),
+                        list -> list.stream()
+                            .sorted(Comparator.comparingDouble(
+                                Employee::getSalary).reversed())
+                            .skip(1)
+                            .findFirst()
+                    )
+                ));
 
+        sechighestPaid.forEach((dept, employee) ->
+            System.out.println(dept + " : " + employee.orElse(null))
+        );
+
+        //Sec highest paid employee in each department (distinct salaries)
+        Map<String, List<Employee>> secondHighestPaid = employees.stream()
+                .collect(Collectors.groupingBy(
+                    Employee::getDepartment,
+
+                    Collectors.collectingAndThen(
+                        Collectors.toList(),
+
+                        departmentEmployees -> {
+
+                            // Find second-highest DISTINCT salary.
+                            Optional<Double> secondHighestSalary =
+                                departmentEmployees.stream()
+                                    .map(Employee::getSalary)
+                                    .distinct()
+                                    .sorted(Comparator.reverseOrder())
+                                    .skip(1)
+                                    .findFirst();
+
+                            // If department has fewer than two
+                            // distinct salaries, return empty list.
+                            if (!secondHighestSalary.isPresent()) {
+                                return Collections.emptyList();
+                            }
+
+                            double salary = secondHighestSalary.get();
+                            return departmentEmployees.stream()
+                                .filter(employee -> employee.getSalary() == salary)
+                                .collect(Collectors.toList());
+                        })
+                    ));
         // 3. Group employees department
         Map<String, List<Employee>> groupDept = employees.stream()
                 .collect(Collectors.groupingBy(Employee::getDepartment));
@@ -64,7 +115,9 @@ public class Employee {
         System.out.println("group department:" + groupDept);
 
         // 4. Find average salary per department
-        Map<String, Double> avgDept = employees.stream().collect(Collectors.groupingBy(Employee::getDepartment,
+        Map<String, Double> avgDept = employees.stream()
+            .collect(Collectors.groupingBy(
+                Employee::getDepartment,
                 Collectors.averagingDouble(Employee::getSalary)));
         System.out.println("average salary per department:" + avgDept);
         // average salary per department:{Finance=75000.0, HR=55000.0, IT=80000.0}
@@ -90,12 +143,12 @@ public class Employee {
         // salary greater than 70 k[Charlie (90000.0), Eve (75000.0)]
         /*
          downstream collectors
-         | Operation | Collector | Return Type |
+         | Operation | Collector           | Return Type |
          | --------- | ------------------- | ------------- |
-         | Max | `maxBy()` | `Optional<T>` |
-         | Min | `minBy()` | `Optional<T>` |
-         | Average | `averagingDouble()` | `Double` |
-         | Sum | `summingDouble()` ✅ | `Double` |
+         | Max       | `maxBy()`           | `Optional<T>` |
+         | Min       | `minBy()`           | `Optional<T>` |
+         | Average   | `averagingDouble()` | `Double`      |
+         | Sum       | `summingDouble()`   | `Double` |
 
          */
         // Map<String, Optional<Employee>> result = employees.stream()

@@ -44,7 +44,7 @@ class Student {
         Map<String, Integer> map = students.stream().collect(
                 Collectors.groupingBy(Student::getName,
                         Collectors.summingInt(Student::getMarks)));
-        
+
         // Find the student with the highest total marks
         Map.Entry<String, Integer> maxEntry = map.entrySet().stream()
                 .max(Map.Entry.comparingByValue())
@@ -63,4 +63,20 @@ class Student {
 
     }
 
+
 }
+
+/*
+
+
+
+
+2. Line 328
+map(Map.Entry::getKey)
+
+3. 431
+unmodifiable list
+
+
+
+*/

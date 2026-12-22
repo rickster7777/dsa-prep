@@ -35,6 +35,7 @@ class Solution {
 
         int[] nums = {5,7,7,8,8,10};
         int target = 8;
+        // Output: [3, 4]
 
         int[] nums2 = {5,7,7,8,8,10};
         int target2 = 6;

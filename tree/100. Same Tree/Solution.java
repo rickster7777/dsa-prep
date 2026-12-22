@@ -42,25 +42,30 @@ public class Solution {
             TreeNode nodeP = queueP.poll();
             TreeNode nodeQ = queueQ.poll();
             
+            // if both are null, then continue.
             if (nodeP == null && nodeQ == null) {
                 continue;
             }
             
+            // if one of it is null then they are not the same.
             if (nodeP == null || nodeQ == null) {
                 return false;
             }
-            
+
+            // if values are different then they are not the same.
             if (nodeP.val != nodeQ.val) {
                 return false;
             }
-            
+
+            // add left and right children to the queues for further comparison
             queueP.add(nodeP.left);
             queueP.add(nodeP.right);
-            
+
+            // add left and right children to the queues for further comparison
             queueQ.add(nodeQ.left);
             queueQ.add(nodeQ.right);
         }
-        
+
         // Both queues should be empty if trees are same
         return queueP.isEmpty() && queueQ.isEmpty();
     }

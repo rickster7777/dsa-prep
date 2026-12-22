@@ -22,13 +22,45 @@ public class TopKLargest {
         //return result;
     }
 
+    public static int fintTopKUnique(int[] nums, int k){
+
+        PriorityQueue<Integer> pq = new PriorityQueue<>();
+
+        for(int num: nums){
+
+            if (!pq.contains(num)){
+                pq.offer(num);
+
+                if(pq.size() > k){
+                    pq.poll();
+                }
+            }
+        }
+
+        return pq.poll();
+
+    }
+
     public static void main(String[] args) {
         int[] nums = { 3,2,1,5,6,4 };
         int k = 2;
 
         TopKLargest sol = new TopKLargest();
         int result = TopKLargest.findTopK(nums, k);
-        System.out.println(result);
+        System.out.println(result); // Output: 5
+
+        int[] nums2 = { 3,2,3,1,2,4,5,5,6 };
+        int k2 = 4;
+        int result2 = TopKLargest.findTopK(nums2, k2);
+        System.out.println(result2); // Output: 4
+
+        int[] nums3 ={ 3,2,3,1,2,4,5,5,5,6 };
+        int k3 = 4;
+        int result3 = TopKLargest.findTopK(nums3, k3);
+        System.out.println(result3); // Output: 5
+
+        int result4 = TopKLargest.fintTopKUnique(nums3, k3);
+        System.out.println(result4);
     }
 }
 
